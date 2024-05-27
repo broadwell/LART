@@ -119,7 +119,7 @@ def main(cfg: DictConfig) -> Optional[float]:
     lart_model.setup_postprocessor()
     
     log.info(f"Running LART on .pkl output from PHALP")
-    lart_model.postprocessor.run_lart(pkl_path)
+    lart_model.postprocessor.run_lart(pkl_path, save_fast_tracks=True)
 
     # log.info(f"Extracting action data to smaller, CPU-friendly .pkl file")
 
