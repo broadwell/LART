@@ -89,8 +89,8 @@ def main(cfg: DictConfig) -> Optional[float]:
 
     # # Setup the tracker and track the video
     # cfg.phalp.low_th_c = 0.5
-    cfg.phalp.small_w = 50
-    cfg.phalp.small_h = 50
+    cfg.phalp.small_w = 100
+    cfg.phalp.small_h = 100
     cfg.render.enable = False
     phalp_tracker = HMR2_4dhuman(cfg)
     _, pkl_path = phalp_tracker.track()
@@ -104,11 +104,18 @@ def main(cfg: DictConfig) -> Optional[float]:
     cfg = OmegaConf.structured(OmegaConf.to_yaml(cfg))
     cfg.render.enable = True
     cfg.render.colors = 'slahmr'
+    cfg.render.type = "GHOST_MESH"
     cfg.pose_predictor.config_path = f"{CACHE_DIR}/phalp/ava/lart_mvit.config"
     cfg.pose_predictor.weights_path = f"{CACHE_DIR}/phalp/ava/lart_mvit.ckpt"
+<<<<<<< HEAD
     try:    cfg.pose_predictor.half = cfg.half
     except: cfg.pose_predictor.half = False
     log.info(f"Half precision: {cfg.pose_predictor.half}")
+=======
+    cfg.post_process.save_fast_tracks = True
+    try:    cfg.pose_predictor.half = cfg.half
+    except: cfg.pose_predictor.half = False
+>>>>>>> f1c3c634ff8b315f8da25b7b5103034f3850471f
     lart_model = LART(cfg)
     lart_model.setup_postprocessor()
     lart_model.postprocessor.run_lart(pkl_path)
