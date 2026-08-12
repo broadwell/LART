@@ -59,7 +59,7 @@ class LART(HMR2_4dhuman):
     def __init__(self, cfg):
 
         download_files = {
-            "lart_mvit.config" : ["https://www.cs.utexas.edu/~pavlakos/phalp/ava/lart_mvit.config", os.path.join(CACHE_DIR, "phalp/ava")],
+            "lart_mvit.config" : ["https://raw.githubusercontent.com/broadwell/PHALP/refs/heads/mime-version/resources/ava/lart_mvit.config", os.path.join(CACHE_DIR, "phalp/ava")],
             "lart_mvit.ckpt"   : ["https://www.cs.utexas.edu/~pavlakos/phalp/ava/lart_mvit.ckpt", os.path.join(CACHE_DIR, "phalp/ava")],
             "mvit.yaml"        : ["https://www.cs.utexas.edu/~pavlakos/phalp/ava/mvit.yaml", os.path.join(CACHE_DIR, "phalp/ava")],
             "mvit.pyth"        : ["https://www.cs.utexas.edu/~pavlakos/phalp/ava/mvit.pyth", os.path.join(CACHE_DIR, "phalp/ava")],
